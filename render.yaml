@@ -8,7 +8,6 @@ services:
     region: ohio
     plan: free
     buildCommand: pip install .
-    preDeployCommand: alembic upgrade head
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     autoDeployTrigger: "off"
     healthCheckPath: /health/live
