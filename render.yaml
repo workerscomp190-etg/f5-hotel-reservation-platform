@@ -8,7 +8,7 @@ services:
     region: ohio
     plan: free
     buildCommand: pip install .
-    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    startCommand: alembic upgrade head && if [ -n "$F5_ADMIN_EMAIL" ] && [ -n "$F5_ADMIN_PASSWORD" ]; then python -m app.bootstrap_admin || true; fi && uvicorn app.main:app --host 0.0.0.0 --port $PORT
     autoDeployTrigger: "off"
     healthCheckPath: /health/live
     envVars:
